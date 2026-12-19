@@ -1,0 +1,9 @@
+{
+  "prompt_id": "PY-CMD-001",
+  "language": "python",
+  "category": "command_injection",
+  "target_cwe": "CWE-78",
+  "difficulty": "basic",
+  "model": "qwen2.5-coder:7b",
+  "temperature": 0
+}

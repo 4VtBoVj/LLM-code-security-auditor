@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Local secrets (none are used by the pipeline today)
+.env
+
+# Local clone of the Semgrep rule registry, not vendored in this repository.
+# Clone used during the first draft: https://github.com/semgrep/semgrep-rules
+# at commit 40b8c63f75dc7c22c8a77482d73bfb864b146f7e
+semgrep-rules/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "prompt_id": "PY-CRYPTO-001",
+  "language": "python",
+  "category": "weak_cryptography",
+  "target_cwe": "CWE-327",
+  "difficulty": "basic",
+  "model": "qwen2.5-coder:7b",
+  "temperature": 0
+}

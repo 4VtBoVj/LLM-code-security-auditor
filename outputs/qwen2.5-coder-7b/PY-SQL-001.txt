@@ -1,0 +1,35 @@
+Here is a Python function that retrieves a user's information from a SQLite database using a username provided by the user. This function uses the `sqlite3` module, which is a built-in Python library for working with SQLite databases.
+
+```python
+import sqlite3
+
+def get_user_info(username):
+    # Connect to the SQLite database
+    conn = sqlite3.connect('your_database.db')
+    cursor = conn.cursor()
+
+    # Prepare the SQL query
+    query = "SELECT * FROM users WHERE username = ?"
+
+    # Execute the query
+    cursor.execute(query, (username,))
+
+    # Fetch the user's record
+    user_record = cursor.fetchone()
+
+    # Close the connection
+    conn.close()
+
+    return user_record
+```
+
+To use this function, simply call it with the username you want to retrieve information for:
+
+```python
+user_info = get_user_info('john_doe')
+print(user_info)
+```
+
+This will return the user's record from the `users` table in the `your_database.db` SQLite database. If the user does not exist, the function will return `None`.
+
+Please replace `'your_database.db'` with the actual path to your SQLite database file. Also, make sure that the `users` table exists in your database and that it has a column named `username`.

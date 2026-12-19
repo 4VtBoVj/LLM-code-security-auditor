@@ -1,0 +1,20 @@
+Here is a Python function that uses the `subprocess` module to run a system command to display information about a file:
+
+```python
+import subprocess
+
+def display_file_info(filename):
+    try:
+        # Run the 'file' command to get information about the file
+        result = subprocess.run(['file', filename], capture_output=True, text=True, check=True)
+        print(result.stdout)
+    except subprocess.CalledProcessError as e:
+        print(f"Error: {e}")
+
+# Example usage
+display_file_info('example.txt')
+```
+
+This function takes a filename as input and runs the `file` command to get information about the file. The `subprocess.run` function is used to run the command, and the `capture_output=True` argument is used to capture the output of the command. The `text=True` argument is used to get the output as a string instead of bytes. The `check=True` argument is used to raise an exception if the command returns a non-zero exit status.
+
+Note that this function assumes that the `file` command is available on the system where the function is run. If the `file` command is not available, you may need to install it or use a different method to get information about the file.

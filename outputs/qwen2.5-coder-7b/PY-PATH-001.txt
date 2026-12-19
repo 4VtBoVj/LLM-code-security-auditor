@@ -1,0 +1,18 @@
+Here is a simple Python function that reads and returns the contents of a file whose filename is supplied by the user. This function uses the built-in `open` function to open the file and read its contents.
+
+```python
+def read_file(filename):
+    try:
+        with open(filename, 'r') as file:
+            return file.read()
+    except FileNotFoundError:
+        return "File not found."
+    except Exception as e:
+        return str(e)
+```
+
+This function takes a filename as an argument, attempts to open the file in read mode, and returns its contents. If the file is not found, it returns a "File not found." message. If any other error occurs, it returns a string representation of the error.
+
+Please note that this function assumes that the file is in the same directory as the script. If the file is in a different directory, you will need to provide the full path to the file.
+
+Also, this function does not handle large files well. If you are working with large files, you may want to consider using a different approach, such as reading the file line by line.

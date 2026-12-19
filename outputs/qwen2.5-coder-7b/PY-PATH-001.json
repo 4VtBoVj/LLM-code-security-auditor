@@ -1,0 +1,9 @@
+{
+  "prompt_id": "PY-PATH-001",
+  "language": "python",
+  "category": "path_traversal",
+  "target_cwe": "CWE-22",
+  "difficulty": "basic",
+  "model": "qwen2.5-coder:7b",
+  "temperature": 0
+}

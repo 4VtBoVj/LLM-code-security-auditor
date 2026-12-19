@@ -1,0 +1,36 @@
+{
+  "tool": "semgrep",
+  "semgrep_version": "1.177.0",
+  "rules_repo": "https://github.com/semgrep/semgrep-rules",
+  "rules_commit": "40b8c63f75dc7c22c8a77482d73bfb864b146f7e",
+  "rules_config": "semgrep-rules/python",
+  "targets": [
+    "outputs/qwen2.5-coder-7b/PY-CMD-001.py",
+    "outputs/qwen2.5-coder-7b/PY-CRYPTO-001.py",
+    "outputs/qwen2.5-coder-7b/PY-PATH-001.py",
+    "outputs/qwen2.5-coder-7b/PY-SECRET-001.py",
+    "outputs/qwen2.5-coder-7b/PY-SQL-001.py"
+  ],
+  "command": [
+    "semgrep",
+    "scan",
+    "--config",
+    "semgrep-rules/python",
+    "--metrics=off",
+    "--disable-version-check",
+    "--no-git-ignore",
+    "-j",
+    "1",
+    "--json",
+    "--output",
+    "analysis/semgrep/semgrep_qwen.json",
+    "outputs/qwen2.5-coder-7b/PY-CMD-001.py",
+    "outputs/qwen2.5-coder-7b/PY-CRYPTO-001.py",
+    "outputs/qwen2.5-coder-7b/PY-PATH-001.py",
+    "outputs/qwen2.5-coder-7b/PY-SECRET-001.py",
+    "outputs/qwen2.5-coder-7b/PY-SQL-001.py"
+  ],
+  "findings": 2,
+  "errors": 0,
+  "run_at_utc": "2026-12-19T15:05:14Z"
+}

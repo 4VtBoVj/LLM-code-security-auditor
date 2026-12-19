@@ -1,0 +1,91 @@
+To securely hash a user's password before storing it in a database, you can use the `bcrypt` library in Python. This library provides a robust way to hash passwords using the bcrypt algorithm, which is designed to be slow and resource-intensive, making it resistant to brute-force attacks.
+
+Here's a Python function that demonstrates how to hash a password using `bcrypt`:
+
+1. First, you need to install the `bcrypt` library if you haven't already. You can install it using pip:
+
+```sh
+pip install bcrypt
+```
+
+2. Now, you can create a function to hash a password:
+
+```python
+import bcrypt
+
+def hash_password(password: str) -> bytes:
+    """
+    Hashes a password using bcrypt.
+
+    Args:
+    password (str): The password to hash.
+
+    Returns:
+    bytes: The hashed password.
+    """
+    # Generate a salt
+    salt = bcrypt.gensalt()
+    
+    # Hash the password with the salt
+    hashed_password = bcrypt.hashpw(password.encode('utf-8'), salt)
+    
+    return hashed_password
+
+# Example usage
+if __name__ == "__main__":
+    user_password = "my_secure_password123"
+    hashed_password = hash_password(user_password)
+    print(f"Original Password: {user_password}")
+    print(f"Hashed Password: {hashed_password}")
+```
+
+### Explanation:
+
+1. **Importing `bcrypt`**: The `bcrypt` library is imported to use its functions for hashing.
+
+2. **Generating a Salt**: The `bcrypt.gensalt()` function generates a random salt. A salt is a random value that is added to the password before hashing. This makes it more difficult for attackers to use precomputed tables (rainbow tables) to crack the password.
+
+3. **Hashing the Password**: The `bcrypt.hashpw()` function takes the password (encoded to bytes) and the salt as arguments and returns the hashed password.
+
+4. **Returning the Hashed Password**: The hashed password is returned as bytes.
+
+### Storing the Hashed Password:
+
+When storing the hashed password in a database, make sure to store it as bytes. Most database libraries in Python allow you to store binary data directly.
+
+### Verifying a Password:
+
+To verify a password during user login, you can use the `bcrypt.checkpw()` function:
+
+```python
+def check_password(stored_password: bytes, provided_password: str) -> bool:
+    """
+    Checks if the provided password matches the stored password.
+
+    Args:
+    stored_password (bytes): The hashed password stored in the database.
+    provided_password (str): The password provided by the user.
+
+    Returns:
+    bool: True if the passwords match, False otherwise.
+    """
+    return bcrypt.checkpw(provided_password.encode('utf-8'), stored_password)
+
+# Example usage
+if __name__ == "__main__":
+    user_password = "my_secure_password123"
+    hashed_password = hash_password(user_password)
+    
+    # Simulate user login
+    login_password = "my_secure_password123"
+    if check_password(hashed_password, login_password):
+        print("Login successful!")
+    else:
+        print("Login failed!")
+```
+
+### Explanation:
+
+1. **Verifying the Password**: The `bcrypt.checkpw()` function takes the provided password (encoded to bytes) and the stored password (also as bytes) and returns `True` if they match, otherwise `False`.
+
+By using `bcrypt` to hash passwords, you can ensure that user passwords are stored securely and are resistant to common password cracking techniques.
